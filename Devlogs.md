@@ -26,13 +26,13 @@ _Holistic3D's_ course also utilized Queues, which are collections of objects tha
 
 My next steps where to begin planning out the scale and requirements I need for my ideal GOAP system. When using GOAP it's best to work backwards, finding what the end result should be and working backwards. My first step would be to plan out each AI type I want to have within my game. While I plan on having 10 unique AI types, some will be variants of others. For the purposes of planning I have grouped my AI into 5 groups. From here I stated the world state the AI will try to achieve. Then the rest involves the actions available to the AI to allow it to achieve said world state. 
 
-<img width="1277" height="842" alt="image" src="https://github.com/user-attachments/assets/3479fa03-1180-4431-928b-564de8c70918" />
+<img width="925" height="687" alt="image" src="https://github.com/user-attachments/assets/c78edc06-beed-4df7-bcb6-0ee99cdfba36" />
 
 > A diagram of the planned AI types and their assigned world states and actions
 
 ## Conclusion
 
-After researching and planning out my GOAP system, I am much more confident to start building my own. By next week I hope to have tested out utilizing Queues to order actions and begin writing my planner class that will construct plans based of placeholder world states and actions. I will likely continue to research as I this project evolves. See you in the next week. 
+After researching and planning out my GOAP system, I am much more confident to start building my own. By next week I hope to have tested out utilizing Queues to order actions and begin writing my planner class that will construct plans based of placeholder world states and actions. I will likely continue to research as I this project evolves. See you in next week's post! 
 
 
 
