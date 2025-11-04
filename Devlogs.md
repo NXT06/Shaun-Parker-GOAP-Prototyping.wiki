@@ -10,9 +10,9 @@ While I have a deep understanding of how GOAP systems function in theory, I want
 
 After following along I learned some useful techniques I hadn't utilized before. 
 
-### Composition (Abstract Classes)
+### Abstract Classes
 
-Previously I had only used inheritance to make child classes who share the functionality of a single parent class. This proved successful, but was also not as organized as I would have preferred and led to me constantly reopening the parent class to make the child classes work with it. In _Holistic3D's_ course they used composition instead to make base classes that other classes would derive from. For example, the each action an enemy can take would be derived from an abstract "action" class. After more research it became clear that abstract classes are best used when modularity and flexibility are required, which is exactly the case for a GOAP system. 
+Previously when I had used inheritance to make child classes derive from a parent class, I was unaware that there was a way to prevent the base class from being used on it's own. In other worlds, creating a template class that other classes that perform the same functionality can copy. The benefit of using abstract classes over interfaces is that you can write concrete code inside of it including functions and variables. In terms of applying this to GOAP I plan to use this to create parent template classes of actions and world states that handle all the planner related functionality, allowing me to simply add on the action functionality on top. 
 
 ### Queues
 
