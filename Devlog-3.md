@@ -50,10 +50,35 @@ Quite a bit of work was done in this class to incorporate priorities into it. Th
 
 ### Agent
 
+<img width="598" height="899" alt="image" src="https://github.com/user-attachments/assets/6a0cf96a-2c0d-4727-806b-aeccfdc1d14a" />
 
+> ExecutePlan Function of the GOAPAgent class
 
+A lot of new logic was added to the Execute Plan function to ensure that the plan delivered by the Planner was executed properly. My main focus was ensuring that the Agent would be able to know when the plan was still achievable based on the current action. To accomplish this I used the IsCompleted and IsAchievable booleans. IsCompleted needs to be incorporated into every Action class, as shown below with the Chase Action class. 
 
+<img width="398" height="287" alt="image" src="https://github.com/user-attachments/assets/08f3f0c6-7861-479f-98b2-9a4939305610" />
 
+> ExecuteAction Function in the GAChase class
+
+This boolean must be set to true whenever the action has deemed itself to be completed. Once it has, the Agent will read this and run it's PostPerform function before moving onto the next Action. IsAchievable works as it's opposite, always remaining true unless the Action can no longer be completed. This likely will only be caused by outside factors, including World States or other AI. When the Agent detects IsAchievable as false, it will stop all operations in the Action and call the RePlan function. 
+
+<img width="391" height="112" alt="image" src="https://github.com/user-attachments/assets/028ff272-87ea-4ea8-9ab2-2547ebaaab7a" />
+
+This function simply removes all the current plan and action, and then requests a new plan from the Planner. Each Action script doesn't need an Update function, as the Agent will run the Action's Execute Action abstract function each frame. This ensures cohesive modularity when creating new Action classes that derive from the parent class, as all functions will be run within abstract classes controlled by the Agent. Another feature I added to the Agent class was a timer for cancelling actions after a specific amount of time has passed. This simply obtains the timeout variable from each class an runs a timer on the agent, calling for a RePlan every time the timer runs out. This ensures the AI can't be stuck in an infinite loop unable to get a new plan. 
+
+## Results
+
+For the purpose of this prototype, I created 3 simple Action classes that the Planner would utilize. These included a Patrol, Chase, and Attack class. Each class uses the abstract classes provided by the parent Action class to perform different actions. In editor I included some visualization to help with bug testing and ensure the Planner was operating properly. 
+
+<img width="699" height="480" alt="image" src="https://github.com/user-attachments/assets/1d7b5fb5-52d2-41d1-b1ae-7d08e044823e" />
+
+> In editor view of the project
+
+I currently have a simple scene containing enemy AI prefabs that can easily be implemented into any scene. By simply moving the player object around using the editor I can observe the AI's behavior as shown below. 
+
+![GOAP test](https://github.com/user-attachments/assets/4b0c51f0-f52c-4684-81de-6e636dd908c9)
+
+> In game demo of GOAP AI
 
 
 
